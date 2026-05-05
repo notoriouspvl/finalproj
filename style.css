@@ -1,0 +1,106 @@
+/* ========== Базовые стили (mobile-first) ========== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 20px;
+    /* Плавная прокрутка только если пользователь не запретил её */
+    scroll-behavior: smooth;
+}
+
+/* Контейнер-сетка (одна колонка на мобильных) */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px; /* зазор 10px между строками и колонками */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Стили для фигур (карточек) */
+.figure-card {
+    background-color: #f0f0f0;
+    border: 2px solid #cccccc;
+    border-radius: 0; /* на мобильных без скругления (по желанию, но по заданию позже добавим) */
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.figure-card img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.figure-card p {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* ========== Планшетный вид (от 772px) ========== */
+@media screen and (min-width: 772px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Круглая форма для всех фигур */
+    .figure-card {
+        border-radius: 50%;
+    }
+
+    /* Последняя фигура занимает обе колонки */
+    .figure-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* ========== Большой экран (от 992px) ========== */
+@media screen and (min-width: 992px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Убираем радиус границы у всех фигур */
+    .figure-card {
+        border-radius: 0;
+    }
+
+    /* Каждая третья фигура занимает обе колонки */
+    .figure-card:nth-child(3n) {
+        grid-column: span 2;
+    }
+
+    /* Исправляем, чтобы последняя не конфликтовала */
+    .figure-card:last-child {
+        grid-column: auto;
+    }
+}
+
+/* ========== prefers-reduced-motion (убрать прокрутку) ========== */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        scroll-behavior: auto;
+    }
+}
+
+/* ========== prefers-color-scheme: dark (тёмная тема) ========== */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #f5e6b8; /* желтоватый светлый цвет */
+    }
+
+    .figure-card {
+        background-color: #1e1e1e;
+        border-color: #000000; /* чёрный */
+        color: #f5e6b8;
+    }
+}
